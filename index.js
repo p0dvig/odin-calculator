@@ -1,5 +1,13 @@
 console.log("Script loaded...");
 
+let firstNumber = "";
+let secondNumber = "";
+let operator = "";
+let phaseOne = true;
+
+const display = document.querySelector("#display");
+const numBtns = document.querySelectorAll(".number");
+
 function add(a, b) {
   return a + b;
 }
@@ -15,10 +23,6 @@ function multiply(a, b) {
 function divide(a, b) {
   return a / b;
 }
-
-let firstNumber = 0;
-let secondNumber = 0;
-let operator = "";
 
 function operate(op, num1, num2) {
   switch (op) {
@@ -39,3 +43,15 @@ function operate(op, num1, num2) {
       break;
   }
 }
+
+numBtns.forEach(btn => {
+  btn.addEventListener("click", e => {
+    if (phaseOne) {
+      firstNumber += e.target.textContent;
+      display.textContent = firstNumber;
+    } else {
+      secondNumber += e.target.textContent;
+      display.textContent = secondNumber;
+    }
+  });
+});
