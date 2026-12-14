@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Calculator
+   generated with AI (I aint typing CSS by hand bucko)
+   ========================================================================== */
+
+:root {
+  --bg-1: #0b0d12;
+  --bg-2: #141821;
+
+  --shell-1: #1b202b;
+  --shell-2: #12161e;
+  --shell-edge: rgba(255, 255, 255, 0.07);
+
+  --display-bg: #0a0d13;
+  --display-text: #f2f5fa;
+
+  --key: #262c38;
+  --key-hi: #2f3644;
+  --key-text: #e8ecf4;
+
+  --op: #3a4356;
+  --op-hi: #46516a;
+  --op-text: #ffb057;
+
+  --accent: #ff9f43;
+  --accent-hi: #ffb56b;
+  --accent-text: #21160a;
+
+  --clear: #4a2f3a;
+  --clear-hi: #5a3a47;
+  --clear-text: #ff9292;
+
+  --radius-shell: 26px;
+  --radius-key: 14px;
+
+  --gap: clamp(8px, 2.2vw, 12px);
+  --key-height: clamp(46px, 12vw, 62px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  color: var(--display-text);
+
+  background:
+    radial-gradient(
+      120% 90% at 50% -10%,
+      rgba(255, 159, 67, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 110% 110%,
+      rgba(90, 130, 255, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--bg-2), var(--bg-1) 65%);
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   Shell
+   -------------------------------------------------------------------------- */
+
+#container {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3vw, 18px);
+
+  padding: clamp(14px, 3.4vw, 20px);
+  border-radius: var(--radius-shell);
+
+  background: linear-gradient(175deg, var(--shell-1), var(--shell-2));
+  border: 1px solid var(--shell-edge);
+
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.85),
+    0 8px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   Display
+   -------------------------------------------------------------------------- */
+
+#display {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: clamp(78px, 20vw, 104px);
+  padding: 0 clamp(14px, 3.4vw, 20px);
+
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 60%),
+    var(--display-bg);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 -10px 22px -22px rgba(255, 159, 67, 0.35) inset,
+    0 10px 22px -18px rgba(0, 0, 0, 0.9) inset;
+
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+
+  color: var(--display-text);
+  text-shadow: 0 0 22px rgba(120, 170, 255, 0.16);
+
+  /* long expressions stay on one line and fade instead of wrapping */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Keypad
+   -------------------------------------------------------------------------- */
+
+#button-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: var(--key-height);
+  gap: var(--gap);
+}
+
+button {
+  all: unset;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-key);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  font-family: inherit;
+  font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  transition:
+    transform 90ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+/* Numbers ---------------------------------------------------------------- */
+
+.number {
+  color: var(--key-text);
+  background: linear-gradient(180deg, var(--key-hi), var(--key));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 6px 14px -10px rgba(0, 0, 0, 0.8);
+}
+
+.number:hover {
+  background: linear-gradient(180deg, #39414f, #2b323e);
+}
+
+.number:active {
+  background: #232935;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* Operators -------------------------------------------------------------- */
+
+.operator {
+  color: var(--op-text);
+  background: linear-gradient(180deg, var(--op-hi), var(--op));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 6px 14px -10px rgba(0, 0, 0, 0.8);
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+}
+
+.operator:hover {
+  background: linear-gradient(180deg, #525e78, #404a5f);
+}
+
+/* Functions -------------------------------------------------------------- */
+
+#btn-clear {
+  color: var(--clear-text);
+  background: linear-gradient(180deg, var(--clear-hi), var(--clear));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 6px 14px -10px rgba(0, 0, 0, 0.8);
+  font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+  letter-spacing: 0.08em;
+}
+
+#btn-clear:hover {
+  background: linear-gradient(180deg, #6b4453, #563848);
+}
+
+#btn-equals {
+  color: var(--accent-text);
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 2px 0 rgba(120, 64, 0, 0.55),
+    0 10px 22px -12px rgba(255, 159, 67, 0.8);
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
+}
+
+#btn-equals:hover {
+  background: linear-gradient(180deg, #ffc184, #ffa84f);
+}
+
+/* --------------------------------------------------------------------------
+   Key placement
+   (HTML order is + - x / then digits then AC 0 =, so the familiar layout is
+   built here without touching the markup)
+   -------------------------------------------------------------------------- */
+
+#btn-clear    { grid-area: 1 / 1 / 2 / 4; }
+#btn-divide   { grid-area: 1 / 4; }
+
+#btn-7        { grid-area: 2 / 1; }
+#btn-8        { grid-area: 2 / 2; }
+#btn-9        { grid-area: 2 / 3; }
+#btn-multiply { grid-area: 2 / 4; }
+
+#btn-4        { grid-area: 3 / 1; }
+#btn-5        { grid-area: 3 / 2; }
+#btn-6        { grid-area: 3 / 3; }
+#btn-subtract { grid-area: 3 / 4; }
+
+#btn-1        { grid-area: 4 / 1; }
+#btn-2        { grid-area: 4 / 2; }
+#btn-3        { grid-area: 4 / 3; }
+#btn-add      { grid-area: 4 / 4; }
+
+#btn-0        { grid-area: 5 / 1 / 6 / 4; }
+#btn-equals   { grid-area: 5 / 4; }
+
+/* --------------------------------------------------------------------------
+   Small screens / motion preferences
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 380px) {
+  :root {
+    --radius-key: 12px;
+  }
+
+  #container {
+    padding: 12px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
