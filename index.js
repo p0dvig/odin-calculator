@@ -4,7 +4,7 @@ function add(a, b) {
   return a + b;
 }
 
-function substract(a, b) {
+function subtract(a, b) {
   return a - b;
 }
 
@@ -26,9 +26,9 @@ function operate(op, num1, num2) {
       return add(num1, num2);
       break;
     case "-":
-      return substract(num1, num2);
+      return subtract(num1, num2);
       break;
-    case "*":
+    case "x":
       return multiply(num1, num2);
       break;
     case "/":
