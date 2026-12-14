@@ -7,6 +7,9 @@ let phaseOne = true;
 
 const display = document.querySelector("#display");
 const numBtns = document.querySelectorAll(".number");
+const opBtns = document.querySelectorAll(".operator");
+const equalsBtn = document.querySelector("#btn-equals");
+
 
 function add(a, b) {
   return a + b;
@@ -44,6 +47,13 @@ function operate(op, num1, num2) {
   }
 }
 
+function clear() {
+  firstNumber = "";
+  secondNumber = "";
+  phaseOne = true;
+  display.textContent = firstNumber;
+}
+
 numBtns.forEach(btn => {
   btn.addEventListener("click", e => {
     if (phaseOne) {
@@ -55,3 +65,22 @@ numBtns.forEach(btn => {
     }
   });
 });
+
+opBtns.forEach(btn => {
+  btn.addEventListener("click", e => {
+    if (phaseOne) {
+      operator = e.target.textContent;
+      phaseOne = false;
+    } //else {
+     // firstNumber = operate(operator, firstNumber, secondNumber);
+    //}
+  });
+});
+
+equalsBtn.addEventListener("click", e => {
+  if (!phaseOne) {
+    let value = operate(operator, Number(firstNumber), Number(secondNumber));
+    display.textContent = value;
+  }
+})
+
